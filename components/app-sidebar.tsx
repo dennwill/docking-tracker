@@ -1,6 +1,6 @@
 "use client";
 
-import { Dock, LayoutDashboardIcon, LogOut, Ship, User } from "lucide-react";
+import { Dock, LayoutDashboardIcon, LogOut, Ship, ToggleRight, User } from "lucide-react";
 
 import {
   Sidebar,
@@ -21,6 +21,11 @@ const items = [
     title: "Dashboard",
     url: "/admin/dashboard",
     icon: LayoutDashboardIcon,
+  },
+  {
+    title: "Status",
+    url: "/admin/status",
+    icon: ToggleRight,
   },
   {
     title: "Docking",
@@ -70,13 +75,16 @@ export function AppSidebar() {
                         <button
                           type="button"
                           onClick={handleLogout}
-                          className="text-red-600 font-semibold w-full flex items-center gap-2"
+                          className="text-red-600 font-semibold w-full flex items-center gap-2 my-12 hover:bg-muted"
                         >
                           <item.icon />
                           <span>{item.title}</span>
                         </button>
                       ) : (
-                        <a href={item.url} className={isActive ? "font-bold text-primary bg-muted" : "font-normal"}>
+                        <a
+                          href={item.url}
+                          className={isActive ? "font-bold text-primary bg-muted" : "font-normal hover:bg-muted"}
+                        >
                           <item.icon />
                           <span>{item.title}</span>
                         </a>
