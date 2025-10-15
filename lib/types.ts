@@ -46,8 +46,10 @@ export type Status = {
   IMO: number;
   vessels: {
     vessel_name: string;
+    fleet: number
   };
   target_date: string;
+  fleet?: number
 };
 
 export type DockingJobs = {
