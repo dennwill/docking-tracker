@@ -289,22 +289,34 @@ export default function VesselsDetailsPage() {
                 <>
                   <div className="flex-grow text-sm/8">
                     <p>
-                      <b>IMO:</b> {vessel?.IMO}
+                      <b>IMO:</b> {vessel?.IMO ? vessel.IMO : <span className="text-gray-500 select-none">N/A</span>}
                     </p>
                     <p>
-                      <b>MMSI:</b> {vessel?.MMSI}
+                      <b>MMSI:</b> {vessel?.MMSI ? vessel.MMSI : <span className="text-gray-500 select-none">N/A</span>}
                     </p>
                     <p>
-                      <b>Vessel Name:</b> {vessel?.vessel_name}
+                      <b>Vessel Name:</b>{" "}
+                      {vessel?.vessel_name ? (
+                        vessel.vessel_name
+                      ) : (
+                        <span className="text-gray-500 select-none">N/A</span>
+                      )}
                     </p>
                     <p>
-                      <b>Call Sign:</b> {vessel?.call_sign}
+                      <b>Call Sign:</b>{" "}
+                      {vessel?.call_sign ? vessel.call_sign : <span className="text-gray-500 select-none">N/A</span>}
                     </p>
                     <p>
-                      <b>Flag State:</b> {FLAG_STATES.find((fs) => fs.value === vessel?.flag_state)?.label}
+                      <b>Flag State:</b>{" "}
+                      {FLAG_STATES.find((fs) => fs.value === vessel?.flag_state)?.label ? (
+                        FLAG_STATES.find((fs) => fs.value === vessel?.flag_state)?.label
+                      ) : (
+                        <span className="text-gray-500 select-none">N/A</span>
+                      )}
                     </p>
                     <p>
-                      <b>Fleet:</b> {vessel?.fleet}
+                      <b>Fleet:</b>{" "}
+                      {vessel?.fleet ? vessel.fleet : <span className="text-gray-500 select-none">N/A</span>}
                     </p>
                   </div>
                 </>
@@ -373,7 +385,8 @@ export default function VesselsDetailsPage() {
                 <>
                   <div className="flex-grow text-sm/8">
                     <p>
-                      <b>User ID:</b> {vessel?.os_id}
+                      <b>User ID:</b>{" "}
+                      {vessel?.os_id ? vessel.os_id : <span className="text-gray-500 select-none">N/A</span>}
                     </p>
                     <p>
                       <b>OS Name:</b> {employees?.find((emp) => emp.users_id === vessel?.os_id)?.first_name}{" "}

@@ -284,19 +284,45 @@ export default function EmployeeDetailsPage() {
                   <>
                     <div className="flex-grow text-sm/8">
                       <p>
-                        <b>User ID:</b> {employee?.users_id}
+                        <b>User ID:</b>{" "}
+                        {employee?.users_id ? (
+                          employee?.users_id
+                        ) : (
+                          <span className="text-gray-500 select-none">N/A</span>
+                        )}
                       </p>
                       <p>
-                        <b>Full Name:</b> {employee?.first_name} {employee?.last_name}
+                        <b>Full Name:</b>{" "}
+                        {employee?.first_name ? (
+                          employee?.first_name
+                        ) : (
+                          <span className="text-gray-500 select-none">N/A</span>
+                        )}{" "}
+                        {employee?.last_name ? (
+                          employee?.last_name
+                        ) : (
+                          <span className="text-gray-500 select-none">N/A</span>
+                        )}
                       </p>
                       <p>
-                        <b>Email:</b> {employee?.email}
+                        <b>Email:</b>{" "}
+                        {employee?.email ? employee?.email : <span className="text-gray-500 select-none">N/A</span>}
                       </p>
                       <p>
-                        <b>Phone Number:</b> {employee?.phone_number}
+                        <b>Phone Number:</b>{" "}
+                        {employee?.phone_number ? (
+                          employee?.phone_number
+                        ) : (
+                          <span className="text-gray-500 select-none">N/A</span>
+                        )}
                       </p>
                       <p>
-                        <b>Date of Birth:</b> {employee?.date_of_birth}
+                        <b>Date of Birth:</b>{" "}
+                        {employee?.date_of_birth ? (
+                          employee?.date_of_birth
+                        ) : (
+                          <span className="text-gray-500 select-none">N/A</span>
+                        )}
                       </p>
                     </div>
                   </>
@@ -402,7 +428,11 @@ export default function EmployeeDetailsPage() {
                     <div className="flex-grow text-sm/8">
                       <p>
                         <b>Joined at:</b> {""}
-                        {employee?.joined_at ? employee.joined_at : "N/A"}
+                        {employee?.joined_at ? (
+                          employee.joined_at
+                        ) : (
+                          <span className="text-gray-500 select-none">N/A</span>
+                        )}
                       </p>
 
                       <p>

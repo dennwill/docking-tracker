@@ -74,13 +74,13 @@ export default function VesselsPage() {
       <Card className="mx-20 my-5 py-5">
         <CardHeader>
           <CardTitle>
-            <div className="grid grid-cols-7 gap-4 py-2">
+            <div className="grid grid-cols-8 gap-4 py-2">
               <strong>IMO</strong>
               <strong>Vessel Name</strong>
               <strong>Call Sign</strong>
               <strong>MMSI</strong>
               <strong>Flag State</strong>
-              <strong>Owner Superintendent</strong>
+              <strong>OS</strong>
               <strong>Fleet</strong>
             </div>
           </CardTitle>
@@ -92,16 +92,24 @@ export default function VesselsPage() {
             <div className="text-center text-gray-500 py-10">There are no vessels.</div>
           ) : (
             filteredVessels?.map((vessel) => (
-              <div className="grid grid-cols-7 gap-4 py-5" key={vessel.IMO}>
-                <span>{vessel.IMO}</span>
+              <div className="grid grid-cols-8 gap-4 py-5" key={vessel.IMO}>
+                <span>{vessel.IMO ? vessel.IMO : <span className="text-gray-500 select-none">N/A</span>}</span>
                 <span>
                   <Button variant="link" onClick={() => handleView(vessel.IMO)}>
-                    {vessel.vessel_name}
+                    {vessel.vessel_name ? vessel.vessel_name : <span className="text-gray-500 select-none">N/A</span>}
                   </Button>
                 </span>
-                <span>{vessel.call_sign}</span>
-                <span>{vessel.MMSI}</span>
-                <span>{FLAG_STATES.find((fs) => fs.value === vessel.flag_state)?.label}</span>
+                <span>
+                  {vessel.call_sign ? vessel.call_sign : <span className="text-gray-500 select-none">N/A</span>}
+                </span>
+                <span>{vessel.MMSI ? vessel.MMSI : <span className="text-gray-500 select-none">N/A</span>}</span>
+                <span>
+                  {FLAG_STATES.find((fs) => fs.value === vessel.flag_state)?.label ? (
+                    FLAG_STATES.find((fs) => fs.value === vessel.flag_state)?.label
+                  ) : (
+                    <span className="text-gray-500 select-none">N/A</span>
+                  )}
+                </span>
                 <div>
                   {(() => {
                     const matchingEmployee = employees?.find((emp) => emp.users_id === vessel.os_id);
@@ -113,10 +121,11 @@ export default function VesselsPage() {
                         </span>
                       );
                     } else {
-                      return <span className="text-gray-200 opacity-30">null</span>;
+                      return <span className="text-gray-500 select-none">N/A</span>;
                     }
                   })()}
                 </div>
+                <span>{vessel.fleet ? vessel.fleet : <span className="text-gray-500 select-none">N/A</span>}</span>
                 <span>
                   <Button onClick={() => handleView(vessel.IMO)}>View</Button>
                 </span>
