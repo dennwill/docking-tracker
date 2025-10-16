@@ -2,23 +2,20 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useEffect, useState } from "react";
-import { Status, Vessels } from "@/lib/types";
+import { Status } from "@/lib/types";
 import { FleetStatusList } from "@/components/custom/status-card-content";
 
 export default function StatusPage() {
   const [status, setStatus] = useState<Status[]>([]);
-  const [vessels, setVessels] = useState<Vessels[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [StatusRes, VesselsRes] = await Promise.all([fetch("/api/dashboard"), fetch("/api/vessels")]);
+        const StatusRes = await fetch("/api/dashboard");
         const StatusData = await StatusRes.json();
-        const VesselsData = await VesselsRes.json();
 
         setStatus(StatusData);
-        setVessels(VesselsData);
       } catch (err) {
         console.log(err);
       } finally {
