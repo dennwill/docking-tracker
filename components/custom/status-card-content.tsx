@@ -40,13 +40,13 @@ export function FleetStatusList({ statuses, fleetNumber, handleStatusChange }: F
             className="grid grid-cols-[1fr_2fr_1.5fr_auto] items-center h-full text-[15px] my-2 text-center"
             key={stat.IMO}
           >
-            <div>{stat.IMO}</div>
+            <div className="text-xs">{stat.IMO}</div>
 
             <div>
               <HoverCard>
                 <HoverCardTrigger asChild>
                   <Button variant="link" className="p-0 h-auto">
-                    {stat.vessels.vessel_name}
+                    <span className="text-xs">{stat.vessels.vessel_name}</span>
                   </Button>
                 </HoverCardTrigger>
                 <HoverCardContent className="w-auto">
