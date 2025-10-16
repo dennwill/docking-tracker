@@ -7,8 +7,8 @@ import { useRouter } from "next/navigation";
 import { User } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Badge } from "@/components/ui/badge";
 import { Employees, Vessels } from "@/lib/types";
+import { EmployeeListItem } from "@/components/custom/employee-list-item"; // Adjust import path
 
 export default function EmployeesPage() {
   const [employees, setEmployees] = useState<Employees[]>([]);
@@ -24,9 +24,8 @@ export default function EmployeesPage() {
         const employeesData: Employees[] = await EmployeeRes.json();
         const vesselsData: Vessels[] = await VesselsRes.json();
         const sortedData = employeesData.sort((a, b) => a.users_id - b.users_id);
-        // ---------------------------------
 
-        setEmployees(sortedData); //
+        setEmployees(sortedData);
         setVessels(vesselsData);
       } catch (error) {
         console.error(error);
@@ -34,7 +33,6 @@ export default function EmployeesPage() {
         setLoading(false);
       }
     };
-
     fetchData();
   }, []);
 
@@ -66,24 +64,27 @@ export default function EmployeesPage() {
   }
 
   return (
-    <div className="px-8 md:px-16 lg:px-24 xl:px-28 py-8 w-full">
+    <div className="p-4 sm:p-6 lg:p-8 w-full">
       <div className="flex justify-center mt-10">
         <User size={50} />
       </div>
       <h1 className="text-2xl font-bold tracking-tight text-center">Employees</h1>
       <p className="text-center tracking-tight">View all the employees</p>
 
-      <div className="flex items-center w-full justify-center mt-10">
+      <div className="flex flex-col md:flex-row gap-4 items-center justify-center w-full max-w-2xl mx-auto mt-10">
         <Input
           placeholder="Search employees by name.."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-4/5 mr-5 "
+          className="w-full md:w-auto md:flex-1"
         />
-        <Button onClick={() => router.push("/admin/employees/add")}>Add Employee</Button>
+        <Button onClick={() => router.push("/admin/employees/add")} className="w-full md:w-auto">
+          Add Employee
+        </Button>
       </div>
-      <Card className="mx-20 my-5 py-5">
-        <CardHeader>
+
+      <Card className="my-5">
+        <CardHeader className="hidden lg:block">
           <CardTitle>
             <div className="grid grid-cols-[60px_160px_1fr_120px_1fr_100px] gap-4 py-2">
               <strong>ID</strong>
@@ -91,44 +92,27 @@ export default function EmployeesPage() {
               <strong>Email</strong>
               <strong>Role</strong>
               <strong>Ships Assigned</strong>
-              <strong>Actions</strong>
+              <strong className="text-right">Actions</strong>
             </div>
           </CardTitle>
-          <CardDescription>{/* View and manage all employees in the system. */}</CardDescription>
         </CardHeader>
-        <Separator orientation="horizontal" />
-        <CardContent>
-          {filteredEmployees.map((employee) => (
-            <div
-              className="text-wrap grid grid-cols-[60px_160px_1fr_120px_1fr_100px] gap-4 py-5"
-              key={employee.users_id}
-            >
-              <span>{employee.users_id}</span>
-              <span>
-                <Button variant="link" onClick={() => handleView(employee.users_id)}>
-                  {employee.first_name} {employee.last_name}
-                </Button>
-              </span>
-              <span>{employee.email}</span>
-              <span>{employee.role}</span>
-              <div>
-                <div className="flex flex-wrap gap-1">
-                  {employee?.ships_assigned && employee.ships_assigned.length > 0 ? (
-                    employee.ships_assigned.map((imo) => (
-                      <Badge key={imo} variant="secondary">
-                        {vesselNameMap.get(imo) || `IMO: ${imo}`}
-                      </Badge>
-                    ))
-                  ) : (
-                    <span className="text-sm text-muted-foreground">N/A</span>
-                  )}
-                </div>
-              </div>
-              <span>
-                <Button onClick={() => handleView(employee.users_id)}>View</Button>
-              </span>
-            </div>
-          ))}
+        <div className="hidden lg:block">
+          <Separator />
+        </div>
+
+        <CardContent className="p-0">
+          {filteredEmployees.length === 0 ? (
+            <div className="text-center text-gray-500 py-10">There are no employees.</div>
+          ) : (
+            filteredEmployees.map((employee) => (
+              <EmployeeListItem
+                key={employee.users_id}
+                employee={employee}
+                vesselNameMap={vesselNameMap}
+                onView={handleView}
+              />
+            ))
+          )}
         </CardContent>
       </Card>
     </div>
