@@ -188,7 +188,6 @@ export default function VesselsDetailsPage() {
     }
   };
 
-  // console.log(vessel);
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
