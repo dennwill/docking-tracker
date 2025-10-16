@@ -7,7 +7,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     <SidebarProvider>
       <AppSidebar></AppSidebar>
       <SidebarInset>
-        <div className="pt-16 md:pt-0">{children}</div>
+        <div className="pt-16 md:pt-0 ml-0 md:ml-20">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   );
