@@ -120,7 +120,7 @@ export default function DockingPage() {
   }
 
   return (
-    <div className="px-8 md:px-16 lg:px-24 xl:px-28 py-8 w-full">
+    <div className="p-4 sm:p-6 lg:p-8 w-full">
       {/* --- PAGE HEADER --- */}
       <div className="text-center p-10">
         <h1 className="text-3xl font-bold tracking-tight">Docking Jobs</h1>

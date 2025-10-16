@@ -1,21 +1,8 @@
 "use client";
 
-import { Badge, BadgeVariant } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
-import { useEffect, useMemo, useState } from "react";
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
-import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
 import { Status, Vessels } from "@/lib/types";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Pencil } from "lucide-react";
-import VesselAvailabilityChart, { STATUS_COLORS } from "@/components/custom/vessel-availability-chart";
-import { GETBADGECOLORS } from "@/lib/constants";
 import { FleetStatusList } from "@/components/custom/status-card-content";
 
 export default function StatusPage() {
@@ -67,10 +54,10 @@ export default function StatusPage() {
 
   return (
     <>
-      <div className="px-8 md:px-16 lg:px-24 xl:px-40 py-8 w-full">
+      <div className="p-4 sm:p-6 lg:p-8 w-full">
         <h2 className="text-center justify-center font-semibold text-xl mt-4">Vessel Status</h2>
         <p className="text-center tracking-tight text-gray-500">View and edit vessel status grouped by fleet</p>
-        <div className="p-4 md:p-6 lg:p-8 grid-cols-3">
+        <div className="p-4 md:p-6 lg:p-8 grid grid-cols-1 md:grid cols-2 xl:grid-cols-3 gap-6">
           <Card className="h-full my-6">
             <CardHeader>
               <CardTitle>Fleet 1</CardTitle>
