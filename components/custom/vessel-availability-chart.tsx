@@ -47,7 +47,7 @@ export default function VesselAvailabilityChart({ data }: { data: { name: string
         <CardTitle>Vessel Availability</CardTitle>
       </CardHeader>
       <CardContent>
-        <ResponsiveContainer width="100%" height={300}>
+        <ResponsiveContainer width="100%" height={200}>
           <PieChart>
             <Pie
               data={data}
