@@ -10,6 +10,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "sonner";
 import { FLAG_STATES } from "@/lib/constants";
 import { VesselFormState, Superintendent } from "@/lib/types";
+import * as React from "react";
+import { Check, ChevronsUpDown } from "lucide-react";
+
+import { cn } from "@/lib/utils"; // Your utility for merging class names
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 const initialFormState: VesselFormState = {
   IMO: "",
@@ -25,6 +31,7 @@ export default function AddVesselPage() {
   const [form, setForm] = useState<VesselFormState>(initialFormState);
   const [superintendents, setSuperintendents] = useState<Superintendent[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const fetchSuperintendents = async () => {
@@ -174,24 +181,51 @@ export default function AddVesselPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="flag_state">Flag State</Label>
-                <Select
-                  name="flag_state"
-                  value={form.flag_state}
-                  onValueChange={(value) => handleSelectChange("flag_state", value)}
-                  required
-                  disabled={isLoading}
-                >
-                  <SelectTrigger id="flag_state">
-                    <SelectValue placeholder="Select a flag state" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {FLAG_STATES.map((flag) => (
-                      <SelectItem key={flag.value} value={flag.value}>
-                        {flag.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <Popover open={open} onOpenChange={setOpen}>
+                  <PopoverTrigger asChild>
+                    <Button
+                      variant="outline"
+                      role="combobox"
+                      aria-expanded={open}
+                      className="w-full justify-between"
+                      disabled={isLoading}
+                    >
+                      {form.flag_state
+                        ? FLAG_STATES.find((flag) => flag.value === form.flag_state)?.label
+                        : "Select a flag state..."}
+                      <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
+                    <Command>
+                      <CommandInput placeholder="Search flag states..." />
+                      <CommandList>
+                        <CommandEmpty>No flag state found.</CommandEmpty>
+                        <CommandGroup>
+                          {FLAG_STATES.map((flag) => (
+                            <CommandItem
+                              key={flag.value}
+                              value={flag.value}
+                              onSelect={(currentValue) => {
+                                // handleSelectChange expects the value, not the label
+                                handleSelectChange("flag_state", currentValue);
+                                setOpen(false);
+                              }}
+                            >
+                              <Check
+                                className={cn(
+                                  "mr-2 h-4 w-4",
+                                  form.flag_state === flag.value ? "opacity-100" : "opacity-0"
+                                )}
+                              />
+                              {flag.label}
+                            </CommandItem>
+                          ))}
+                        </CommandGroup>
+                      </CommandList>
+                    </Command>
+                  </PopoverContent>
+                </Popover>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="fleet">Fleet</Label>
