@@ -29,21 +29,11 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
 
     try {
 
-        const { vessel_name, call_sign, flag_state, os_id, fleet } = await request.json();
-
-        if (
-            !vessel_name ||
-            !call_sign ||
-            !flag_state ||
-            !os_id ||
-            !fleet 
-        ) {
-            return NextResponse.json({ error: "Required fields are still missing."}, { status: 400 } );
-        }
+        const { vessel_name, MMSI, call_sign, flag_state, os_id, fleet } = await request.json();
 
         const { data, error } = await supabase
         .from('vessels')
-        .update({ vessel_name, call_sign, flag_state, os_id, fleet })
+        .update({ vessel_name, MMSI, call_sign, flag_state, os_id, fleet })
         .eq('IMO', imo)
         .select()
 
