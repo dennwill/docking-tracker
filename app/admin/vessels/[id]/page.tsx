@@ -132,7 +132,7 @@ export default function VesselsDetailsPage() {
   };
 
   const handleDelete = async () => {
-    if (!window.confirm("Are you sure you want to delete this employee?")) return;
+    if (!window.confirm("Are you sure you want to delete this vessel?")) return;
 
     try {
       const res = await fetch(`/api/vessels/${vesselId}`, {
